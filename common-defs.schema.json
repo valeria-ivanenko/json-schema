@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.yourdomain.com/content-tests/common-defs.schema.json",
+  "title": "Content Tests Shared Definitions",
+  "definitions": {
+    "AssetRef": {
+      "type": ["string", "null"],
+      "description": "Asset name, URL, or file reference"
+    },
+    "ColorHex": {
+      "type": ["string", "null"],
+      "pattern": "^#?(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$"
+    },
+    "TextValue": {
+      "type": ["object", "null"],
+      "default": null,
+      "additionalProperties": true
+    },
+    "TextStyle": {
+      "type": "object",
+      "properties": {
+        "fontSize": { "type": ["number", "null"], "minimum": 1 },
+        "isItalic": { "enum": [null, true, false], "default": null },
+        "textColor": { "$ref": "#/definitions/ColorHex" },
+        "fontWeight": {
+          "enum": [null, "ultraLight", "thin", "light", "regular", "medium", "semibold", "bold", "heavy", "black"],
+          "default": null
+        }
+      }
+    },
+
+    "TextWithStyle": {
+      "type": "object",
+      "required": ["text", "textStyle"],
+      "properties": {
+        "text": { "$ref": "#/definitions/TextValue" },
+        "textStyle": { "$ref": "#/definitions/TextStyle" }
+      }
+    },
+
+    "OnOffText": {
+      "type": "object",
+      "required": ["textOn", "textOff"],
+      "properties": {
+        "textOn": { "$ref": "#/definitions/TextValue" },
+        "textOff": { "$ref": "#/definitions/TextValue" }
+      }
+    },
+
+    "OnOffTextWithStyle": {
+      "type": "object",
+      "required": ["textOn", "textOff", "textStyleOn", "textStyleOff"],
+      "properties": {
+        "textOn": { "$ref": "#/definitions/TextValue" },
+        "textOff": { "$ref": "#/definitions/TextValue" },
+        "textStyleOn": { "$ref": "#/definitions/TextStyle" },
+        "textStyleOff": { "$ref": "#/definitions/TextStyle" }
+      }
+    },
+
+    "OnOffIcon": {
+      "type": "object",
+      "required": ["iconOn", "iconOff"],
+      "properties": {
+        "iconOn": { "$ref": "#/definitions/AssetRef" },
+        "iconOff": { "$ref": "#/definitions/AssetRef" }
+      }
+    },
+
+    "RichText": {
+      "type": "object",
+      "required": ["text", "textStyles"],
+      "properties": {
+        "text": { "$ref": "#/definitions/TextValue" },
+        "textStyles": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "textStyle": { "$ref": "#/definitions/TextStyle" }
+            }
+          }
+        }
+      }
+    },
+
+    "Button": {
+      "type": "object",
+      "required": ["text", "color", "icon"],
+      "properties": {
+        "icon": { "$ref": "#/definitions/AssetRef" },
+        "text": { "$ref": "#/definitions/TextValue" },
+        "color": { "$ref": "#/definitions/ColorHex" }
+      }
+    }
+  }
+}
